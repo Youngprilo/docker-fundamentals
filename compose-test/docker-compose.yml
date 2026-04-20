@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  web:
+    image: nginx
+    container_name: compose-nginx
+    ports:
+      - "8080:80"
+    networks:
+      - compose-net
+
+  database:
+    image: mysql:8.0
+    container_name: compose-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: testdb
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - compose-net
+
+networks:
+  compose-net:
+
+volumes:
+  mysql-data:
